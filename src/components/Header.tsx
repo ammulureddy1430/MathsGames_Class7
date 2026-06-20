@@ -1,0 +1,3 @@
+import { Coins, Gem, Volume2, VolumeX } from 'lucide-react';
+import { useGameStore } from '../store/gameStore';
+export function Header(){const {player,sound,toggleSound,setScreen}=useGameStore();return <header className="topbar"><button className="brand" onClick={()=>setScreen('home')}><span>7</span><b>PEHCHAAN</b></button><div className="wallet"><span><Coins/> {player.coins}</span><span><Gem/> {player.gems}</span><button aria-label="Toggle sound" onClick={toggleSound}>{sound?<Volume2/>:<VolumeX/>}</button><button className="mini-avatar" onClick={()=>setScreen('profile')}>{player.avatar}</button></div></header>}

@@ -1,0 +1,5 @@
+import { motion } from 'framer-motion';
+import { Lock,Star } from 'lucide-react';
+import { worlds } from '../data/worlds';
+import { useGameStore } from '../store/gameStore';
+export function WorldMap(){const {player,selectWorld}=useGameStore();const unlocked=Math.min(15,player.completed.length+1);return <main className="page map-page"><div className="map-heading"><p className="eyebrow">THE GRAND JOURNEY</p><h1>Choose your next world</h1><p>Fifteen worlds. One fearless maths explorer.</p></div><div className="world-grid">{worlds.map((w)=>{const locked=w.id>unlocked;return <motion.button whileHover={!locked?{y:-5}:undefined} className={`world-card ${locked?'locked':''}`} key={w.id} onClick={()=>!locked&&selectWorld(w.id)} style={{'--world':w.color} as React.CSSProperties}><span className="world-number">{String(w.id).padStart(2,'0')}</span><div className="world-icon">{locked?<Lock/>:w.icon}</div><small>{w.genre}</small><h3>{w.name}</h3><p>{w.chapter}</p><div className="stars">{[1,2,3].map(n=><Star key={n} className={(player.stars[w.id]||0)>=n?'earned':''}/>)}</div></motion.button>})}</div></main>}

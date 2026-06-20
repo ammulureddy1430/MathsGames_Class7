@@ -1,0 +1,2 @@
+let context:AudioContext|undefined;
+export function tone(kind:'correct'|'wrong'|'victory',enabled:boolean){if(!enabled)return;context??=new AudioContext();const o=context.createOscillator(),g=context.createGain();o.connect(g);g.connect(context.destination);const now=context.currentTime;o.frequency.setValueAtTime(kind==='wrong'?180:kind==='victory'?520:440,now);if(kind==='victory')o.frequency.exponentialRampToValueAtTime(900,now+.35);g.gain.setValueAtTime(.12,now);g.gain.exponentialRampToValueAtTime(.001,now+.4);o.start();o.stop(now+.42)}

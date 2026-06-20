@@ -1,0 +1,8 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import type { Screen } from '../types';
+type Player={name:string;avatar:string;xp:number;coins:number;gems:number;streak:number;completed:number[];stars:Record<number,number>;correct:number;attempts:number;lastPlayed:string};
+type Store={screen:Screen;selectedWorld:number;player:Player;sound:boolean;setScreen:(s:Screen)=>void;selectWorld:(id:number)=>void;finish:(id:number,correct:number,total:number)=>void;setName:(name:string)=>void;setAvatar:(avatar:string)=>void;toggleSound:()=>void;reset:()=>void};
+const fresh:Player={name:'Math Explorer',avatar:'🧑🏽‍🚀',xp:0,coins:80,gems:3,streak:1,completed:[],stars:{},correct:0,attempts:0,lastPlayed:new Date().toISOString()};
+export const useGameStore=create<Store>()(persist((set)=>({screen:'home',selectedWorld:1,player:fresh,sound:true,setScreen:(screen)=>set({screen}),selectWorld:(selectedWorld)=>set({selectedWorld,screen:'game'}),finish:(id,correct,total)=>set(s=>{const stars=correct===total?3:correct>=Math.ceil(total*.66)?2:1;return{player:{...s.player,xp:s.player.xp+correct*40,coins:s.player.coins+correct*15,gems:s.player.gems+(stars===3?1:0),completed:[...new Set([...s.player.completed,id])],stars:{...s.player.stars,[id]:Math.max(stars,s.player.stars[id]||0)},correct:s.player.correct+correct,attempts:s.player.attempts+total,lastPlayed:new Date().toISOString()}}}),setName:(name)=>set(s=>({player:{...s.player,name}})),setAvatar:(avatar)=>set(s=>({player:{...s.player,avatar}})),toggleSound:()=>set(s=>({sound:!s.sound})),reset:()=>set({player:fresh,selectedWorld:1,screen:'home'})}),{name:'pehchaan-class7-save'}));
+export const levelFromXp=(xp:number)=>Math.floor(xp/300)+1;
